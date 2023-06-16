@@ -4,7 +4,7 @@ ref: https://qiita.com/shinido/items/f25f71fc782ea56f0a45
 
 cd `dirname $0`/42HoursTuning2023
 
-git fetch --prune origin "$1:$2"
+git fetch --prune origin "+$1:$2"
 git checkout --force "$2"
 
 git log -n 1
