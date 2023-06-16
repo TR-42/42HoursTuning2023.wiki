@@ -19,5 +19,9 @@ bash run.sh
 ```sh:stop_rating.sh
 #!/bin/bash
 
-ps ax | grep '/home/azureuser/rating.sh$' | awk '{print $1}' | xargs kill
+PID=`ps ax | grep '/home/azureuser/rating.sh$' | awk '{print $1}'`
+
+if [ "$PID" != '' ]; then
+  kill "$PID"
+fi
 ```
