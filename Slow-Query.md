@@ -1,3 +1,10 @@
+```ini
+[mysqld]
+slow_query_log = true
+slow_query_log_file = /var/log/mysql-slow.sql
+long_query_time = 5
+```
+
 ```
 /usr/sbin/mysqld, Version: 8.0.33 (MySQL Community Server - GPL). started with:
 Tcp port: 3306  Unix socket: /var/run/mysqld/mysqld.sock
