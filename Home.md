@@ -12,3 +12,18 @@ Welcome to the 42HoursTuning2023 wiki!
 |  2 | DEPENDENT SUBQUERY | office                 | NULL       | eq_ref | PRIMARY                                         | PRIMARY                                 | 146     | app.user.office_id                                  |      1 |   100.00 | NULL                                       |
 +----+--------------------+------------------------+------------+--------+-------------------------------------------------+-----------------------------------------+---------+-----------------------------------------------------+--------+----------+--------------------------------------------+
 ```
+
+### Having使用版
+```
++----+--------------------+------------------------+------------+--------+-------------------------------------------------+-----------------------------------------+---------+-----------------------------------------------------+--------+----------+-------------+
+| id | select_type        | table                  | partitions | type   | possible_keys                                   | key                                     | key_len | ref                                                 | rows   | filtered | Extra       |
++----+--------------------+------------------------+------------+--------+-------------------------------------------------+-----------------------------------------+---------+-----------------------------------------------------+--------+----------+-------------+
+|  1 | PRIMARY            | user                   | NULL       | ALL    | NULL                                            | NULL                                    | NULL    | NULL                                                | 285453 |    33.33 | Using where |
+|  6 | SUBQUERY           | save_user_id_int_max   | NULL       | ALL    | NULL                                            | NULL                                    | NULL    | NULL                                                |      1 |   100.00 | NULL        |
+|  4 | DEPENDENT SUBQUERY | department             | NULL       | ALL    | NULL                                            | NULL                                    | NULL    | NULL                                                |     61 |   100.00 | Using where |
+|  5 | DEPENDENT SUBQUERY | department_role_member | NULL       | ref    | PRIMARY,index_user_id_on_department_role_member | index_user_id_on_department_role_member | 293     | app.user.user_id,const,app.department.department_id |      1 |   100.00 | Using index |
+|  3 | DEPENDENT SUBQUERY | file                   | NULL       | eq_ref | PRIMARY                                         | PRIMARY                                 | 146     | app.user.user_icon_id                               |      1 |   100.00 | NULL        |
+|  2 | DEPENDENT SUBQUERY | office                 | NULL       | eq_ref | PRIMARY                                         | PRIMARY                                 | 146     | app.user.office_id                                  |      1 |   100.00 | NULL        |
++----+--------------------+------------------------+------------+--------+-------------------------------------------------+-----------------------------------------+---------+-----------------------------------------------------+--------+----------+-------------+
+6 rows in set, 5 warnings (0.01 sec)
+```
